@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #faf8ff;
+  color: #211d2b;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+
+.navbar {
+  height: 72px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #eeeaf5;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #7c3aed;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-links button {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  color: #5f596b;
+  font-size: 14px;
+}
+
+.nav-links button:hover {
+  color: #7c3aed;
+}
+
+.nav-links .login-btn {
+  background: #7c3aed;
+  color: white;
+  border-radius: 10px;
+}
+
+.nav-links .login-btn:hover {
+  color: white;
+  background: #6d28d9;
+}
+
+/* Hero */
+
+.hero {
+  flex: 1;
+  width: 86%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 70px;
+  padding: 80px 0;
+}
+
+.hero-content {
+  max-width: 610px;
+}
+
+.eyebrow {
+  color: #7c3aed;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.app h1 {
+  font-size: clamp(45px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.app h1 span {
+  color: #7c3aed;
+}
+
+.description {
+  color: #6b6575;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 25px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.primary-btn {
+  border: none;
+  background: #7c3aed;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #6d28d9;
+}
+
+.secondary-btn {
+  border: 1px solid #ddd7e8;
+  background: white;
+  color: #40384d;
+}
+
+/* Features */
+
+.features {
+  display: flex;
+  gap: 30px;
+  margin-top: 55px;
+}
+
+.features div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.features strong {
+  font-size: 20px;
+}
+
+.features p {
+  color: #777080;
+  font-size: 13px;
+}
+
+/* Profile card */
+
+.hero-card {
+  width: 390px;
+  min-width: 350px;
+}
+
+.profile-card {
+  background: white;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(60, 40, 90, 0.12);
+  border: 1px solid #eee9f5;
+  position: relative;
+}
+
+.profile-image {
+  height: 290px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.profile-info {
+  padding-top: 20px;
+}
+
+.profile-info h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.profile-info p {
+  color: #777080;
+  font-size: 14px;
+}
+
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.interest-list span {
+  background: #f3effb;
+  color: #66577c;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.match-badge {
+  position: absolute;
+  top: 245px;
+  right: 35px;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(50, 30, 80, 0.15);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.match-badge strong {
+  color: #7c3aed;
+  font-size: 18px;
+}
+
+.match-badge small {
+  color: #777080;
+  font-size: 10px;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #9993a3;
+  font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 850px) {
+  .nav-links button:not(.login-btn) {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 55px 0;
+    text-align: center;
+  }
+
+  .description {
+    margin: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .features {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: 390px;
+  }
+}
