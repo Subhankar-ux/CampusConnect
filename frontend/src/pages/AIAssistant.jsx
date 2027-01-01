@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./AIAssistant.css";
+import API_BASE_URL from "../api";
 
 function AIAssistant({ onNavigate }) {
   const [messages, setMessages] = useState([
@@ -74,7 +75,7 @@ function AIAssistant({ onNavigate }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/assistant/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/assistant/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

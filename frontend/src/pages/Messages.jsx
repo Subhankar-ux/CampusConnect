@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Messages.css";
 import Chat from "./Chat";
+import API_BASE_URL from "../api";
 
 function Messages() {
   const [matches, setMatches] = useState([]);
@@ -17,7 +18,7 @@ function Messages() {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/matches/${userId}`)
+    fetch(`${API_BASE_URL}/api/matches/${userId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load your connections.");
@@ -30,12 +31,7 @@ function Messages() {
   }, []);
 
   if (selectedMatch) {
-    return (
-      <Chat
-        match={selectedMatch}
-        onBack={() => setSelectedMatch(null)}
-      />
-    );
+    return <Chat match={selectedMatch} onBack={() => setSelectedMatch(null)} />;
   }
 
   if (loading) {
@@ -77,8 +73,8 @@ function Messages() {
               <div className="message-photo">
                 {match.profile_photo ? (
                   <img
-                    src={`http://127.0.0.1:8000/uploads/${encodeURIComponent(
-                      match.profile_photo
+                    src={`${API_BASE_URL}/uploads/${encodeURIComponent(
+                      match.profile_photo,
                     )}`}
                     alt={`${match.name}'s profile`}
                   />

@@ -1,5 +1,6 @@
 import "./ProfileSetup.css";
 import { useState } from "react";
+import API_BASE_URL from "../api";
 
 const availableInterests = [
   "Music",
@@ -61,7 +62,7 @@ function ProfileSetup() {
         uploadData.append("profile_photo", formData.profile_photo);
       }
 
-      const response = await fetch("http://127.0.0.1:8000/api/profiles", {
+      const response = await fetch(`${API_BASE_URL}/api/profiles`, {
         method: "POST",
         body: uploadData,
       });

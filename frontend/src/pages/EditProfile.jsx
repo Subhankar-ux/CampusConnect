@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./ProfileSetup.css";
+import API_BASE_URL from "../api";
 
 const availableInterests = [
   "Music",
@@ -41,7 +42,7 @@ function EditProfile({ onNavigate }) {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/profiles/${userId}`)
+    fetch(`${API_BASE_URL}/api/profiles/${userId}`)
       .then(async (response) => {
         const data = await response.json();
 
@@ -108,7 +109,7 @@ function EditProfile({ onNavigate }) {
       }
 
       const response = await fetch(
-        `http://127.0.0.1:8000/api/profiles/${userId}`,
+        `${API_BASE_URL}/api/profiles/${userId}`,
         {
           method: "PUT",
           body: uploadData,
@@ -177,7 +178,7 @@ function EditProfile({ onNavigate }) {
           {currentPhoto && (
             <div style={{ marginBottom: "20px", textAlign: "center" }}>
               <img
-                src={`http://127.0.0.1:8000/uploads/${currentPhoto}`}
+                src={`${API_BASE_URL}/uploads/${currentPhoto}`}
                 alt="Current profile"
                 style={{
                   width: "120px",

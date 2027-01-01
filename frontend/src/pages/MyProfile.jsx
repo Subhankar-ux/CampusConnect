@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./MyProfile.css";
+import API_BASE_URL from "../api";
 
 function MyProfile({onNavigate}) {
   const [profile, setProfile] = useState(null);
@@ -13,7 +14,7 @@ function MyProfile({onNavigate}) {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/profiles/${userId}`)
+    fetch(`${API_BASE_URL}/api/profiles/${userId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load profile");
@@ -63,7 +64,7 @@ function MyProfile({onNavigate}) {
         <div className="my-profile-photo">
           {profile.profile_photo ? (
             <img
-              src={`http://127.0.0.1:8000/uploads/${profile.profile_photo}`}
+             src={`${API_BASE_URL}/uploads/${profile.profile_photo}`}
               alt="Profile"
             />
           ) : (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./MyConnections.css";
+import API_BASE_URL from "../api";
 
 function MyConnections() {
   const [connections, setConnections] = useState([]);
@@ -15,7 +16,7 @@ function MyConnections() {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/connections/${userId}`)
+    fetch(`${API_BASE_URL}/api/connections/${userId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load your connections.");
@@ -55,7 +56,7 @@ function MyConnections() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/connections/${connectionId}/respond?user_id=${userId}&action=${action}`,
+        `${API_BASE_URL}/api/connections/${connectionId}/respond?user_id=${userId}&action=${action}`,
         {
           method: "PUT",
         },
@@ -69,7 +70,7 @@ function MyConnections() {
 
       // Refresh the connection list
       const updatedResponse = await fetch(
-        `http://127.0.0.1:8000/api/connections/${userId}`,
+        `${API_BASE_URL}/api/connections/${userId}`,
       );
 
       if (!updatedResponse.ok) {
@@ -90,7 +91,7 @@ function MyConnections() {
         <div className="connection-avatar">
           {connection.profile_photo ? (
             <img
-              src={`http://127.0.0.1:8000/uploads/${encodeURIComponent(
+              src={`${API_BASE_URL}/uploads/${encodeURIComponent(
                 connection.profile_photo,
               )}`}
               alt={`${connection.name}'s profile`}

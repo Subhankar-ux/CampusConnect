@@ -2,6 +2,7 @@ import Login from "./pages/Login";
 import ProfileSetup from "./pages/ProfileSetup";
 import { useState, useEffect } from "react";
 import "./App.css";
+import API_BASE_URL from "./api";
 import Register from "./pages/Register";
 import MyProfile from "./pages/MyProfile";
 import Discover from "./pages/Discover";
@@ -27,7 +28,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/health")
+    fetch(`${API_BASE_URL}/api/health`)
       .then((response) => response.json())
       .then((data) => {
         setBackendStatus(data.status);

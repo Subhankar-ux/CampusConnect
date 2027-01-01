@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from "react";
 import "./Chat.css";
+import API_BASE_URL from "../api";
 
-const API = "http://127.0.0.1:8000";
+const API = API_BASE_URL;
 
 function Chat({ match, onBack }) {
   const [messages, setMessages] = useState([]);

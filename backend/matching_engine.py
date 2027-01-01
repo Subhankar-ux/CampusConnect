@@ -1,7 +1,6 @@
 import re
 from functools import lru_cache
 
-from sentence_transformers import SentenceTransformer
 
 # ==========================================
 # Configuration
@@ -64,8 +63,9 @@ def normalize_goal(value):
 def load_semantic_model():
     """Load the embedding model once and reuse it."""
 
-    return SentenceTransformer(MODEL_NAME)
+    from sentence_transformers import SentenceTransformer
 
+    return SentenceTransformer(MODEL_NAME)
 
 def calculate_semantic_similarity(text_a, text_b):
     """Compare two texts using semantic embeddings."""

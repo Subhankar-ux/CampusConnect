@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Matches.css";
 import Chat from "./Chat";
+import API_BASE_URL from "../api";
 
 function Matches() {
   const [matches, setMatches] = useState([]);
@@ -17,7 +18,7 @@ function Matches() {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/matches/${userId}`)
+    fetch(`${API_BASE_URL}/api/matches/${userId}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load matches.");
@@ -84,7 +85,7 @@ function Matches() {
               <div className="match-photo">
                 {match.profile_photo ? (
                   <img
-                    src={`http://127.0.0.1:8000/uploads/${encodeURIComponent(
+                    src={`${API_BASE_URL}/uploads/${encodeURIComponent(
                       match.profile_photo,
                     )}`}
                     alt={`${match.name}'s profile`}
