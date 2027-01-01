@@ -31,12 +31,16 @@ button {
   justify-content: space-between;
   background: white;
   border-bottom: 1px solid #eeeaf5;
+  position: relative;
+  z-index: 1000;
 }
 
 .logo {
   font-size: 23px;
   font-weight: 800;
   color: #7c3aed;
+  border: none;
+  background: transparent;
 }
 
 .nav-links {
@@ -66,6 +70,17 @@ button {
 .nav-links .login-btn:hover {
   color: white;
   background: #6d28d9;
+}
+
+/* Hamburger Menu - Hidden on Desktop */
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #7c3aed;
+  font-size: 27px;
+  padding: 8px;
 }
 
 /* Hero */
@@ -165,7 +180,7 @@ button {
   font-size: 13px;
 }
 
-/* Profile card */
+/* Profile Card */
 
 .hero-card {
   width: 390px;
@@ -252,17 +267,61 @@ footer {
   font-size: 12px;
 }
 
-/* Mobile */
+/* Mobile Responsive Design */
 
 @media (max-width: 850px) {
-  .nav-links button:not(.login-btn) {
-    display: none;
+  .navbar {
+    height: 72px;
+    padding: 0 5%;
   }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: white;
+    padding: 12px 5% 20px;
+    border-top: 1px solid #eeeaf5;
+    box-shadow: 0 12px 20px rgba(40, 20, 70, 0.10);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 8px;
+  }
+
+  .nav-links button:hover {
+    background: #f5f0ff;
+  }
+
+  .nav-links .login-btn {
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* Hero */
 
   .hero {
     flex-direction: column;
     padding: 55px 0;
     text-align: center;
+    gap: 40px;
   }
 
   .description {
@@ -271,15 +330,21 @@ footer {
 
   .hero-buttons {
     justify-content: center;
+    flex-wrap: wrap;
   }
+
+  /* Features */
 
   .features {
     justify-content: center;
     flex-wrap: wrap;
   }
 
+  /* Profile Card */
+
   .hero-card {
     width: 100%;
     max-width: 390px;
+    min-width: 0;
   }
 }
