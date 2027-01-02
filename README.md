@@ -1,10 +1,10 @@
-💘 CampusConnect
+💜 CampusConnect
 
 Where Campus Life Meets Chemistry!
 
 CampusConnect is an AI-powered student discovery and matchmaking platform designed to turn campus encounters into meaningful connections.
 
-Whether you're looking for a potential date, a like-minded companion, a study buddy, or simply someone who shares your wavelength, CampusConnect helps you discover your kind of people.
+Whether you're looking for a potential date, a like-minded companion, a study buddy, or someone who shares your wavelength, CampusConnect helps you discover your kind of people.
 
 Less swiping blindly. More matching by chemistry.
 
@@ -12,23 +12,23 @@ Less swiping blindly. More matching by chemistry.
 
 💡 Origin of the Idea
 
-Every interesting connection starts with an idea!
-
 The initial idea behind CampusConnect sparked during the Sarvam.ai Hackathon at JUSL, held approximately three months before its first public deployment.
 
-What began as a hackathon-inspired concept gradually evolved into a full-stack AI-powered matchmaking platform, bringing together technology, compatibility, shared interests, and the excitement of discovering someone new.
+What started as a hackathon-inspired concept gradually evolved into a full-stack AI-powered matchmaking platform combining artificial intelligence, semantic similarity, shared interests, and meaningful student connections.
 
 ---
 
-❤️ Key Features
+❤️ Features Implemented
 
-- AI-Powered Matchmaking: Discover people using semantic similarity, shared interests, profile information, and personal goals.
-- Discover Your Match: Explore student profiles and find people who match your vibe.
-- Like, Connect & Match: Send connection requests and turn mutual interest into connections.
-- Meaningful Conversations: Chat with accepted connections.
-- Personalized Recommendations: Matching suggestions adapt based on user interactions.
-- Student Profiles: Create profiles with personal information, interests, goals, bios, and photos.
+- AI-Powered Matchmaking: Semantic similarity-based matching using Sentence Transformers.
+- Discover: Explore student profiles and discover potential connections.
+- Student Profiles: Create and update profiles with bios, interests, goals, and profile photos.
+- Connection Management: Send, accept, and manage connection requests.
+- Messaging: Chat with accepted connections.
+- Personalized Recommendations: Interaction-based boosts to improve recommendation relevance.
 - AI Assistant: Gemini-powered assistant for platform guidance and brainstorming.
+- Responsive Frontend: Desktop and mobile-friendly navigation and interface.
+- Database Integration: Persistent relational database using Neon PostgreSQL.
 
 ---
 
@@ -38,7 +38,7 @@ Not every great match is about having the same favourite movie!
 
 CampusConnect uses semantic matching powered by Sentence Transformers ("all-MiniLM-L6-v2") to identify similarities between student profiles.
 
-The matching engine considers:
+Matching Factors
 
 Matching Factor| Weight
 Shared Interests| 40%
@@ -46,9 +46,151 @@ Bio Similarity| 30%
 Personal Goals| 20%
 Contextual Similarity| 10%
 
-It also incorporates interaction-based boosts and personalized recommendations.
+The matching engine also incorporates interaction-based boosts and personalization to refine recommendations.
 
-The goal: Go beyond surface-level similarities and help students discover people with whom they may genuinely connect.
+Goal: Go beyond surface-level similarities and help students discover people with whom they may genuinely connect.
+
+---
+
+🏗️ System Architecture
+
+CampusConnect currently follows a three-tier client-server architecture with modular backend responsibilities.
+
+Architecture Overview
+
+flowchart TD
+    A[User / Browser] --> B[React + Vite Frontend]
+    B --> C[Cloudflare Quick Tunnel]
+    C --> D[FastAPI Backend]
+
+    D --> E[User & Profile APIs]
+    D --> F[Connections & Messaging APIs]
+    D --> G[AI Matching Engine]
+    D --> H[Gemini AI Assistant]
+
+    E --> I[SQLAlchemy ORM]
+    F --> I
+    G --> I
+
+    I --> J[(Neon PostgreSQL)]
+
+    G --> K[Sentence Transformers]
+    H --> L[Google Gemini API]
+
+Architecture Layers
+
+1. Presentation Layer
+
+- React.js
+- Vite
+- Component-based frontend
+- Responsive navigation and user interfaces
+
+2. Application Layer
+
+- Python and FastAPI
+- REST API endpoints
+- Profile and connection management
+- Messaging functionality
+- AI matching and personalization
+- Gemini-powered assistant
+
+3. Data Layer
+
+- PostgreSQL hosted on Neon
+- SQLAlchemy ORM
+- Relational database models
+
+---
+
+🗄️ Database Design
+
+CampusConnect uses a relational database design implemented with PostgreSQL and SQLAlchemy ORM.
+
+Main Database Entities
+
+Table| Responsibility
+"users"| User account information
+"profiles"| Student profile information
+"connections"| Connection requests and statuses
+"messages"| Messaging data
+"interaction_history"| User interactions for recommendation personalization
+
+Conceptual Entity Relationships
+
+- Users have associated profiles.
+- Users can initiate and receive connection requests.
+- Users participate in conversations as message senders and recipients.
+- User interactions are recorded to support recommendation personalization.
+
+Simplified ER Diagram
+
+erDiagram
+    USERS ||--o| PROFILES : has
+    USERS ||--o{ CONNECTIONS : initiates
+    USERS ||--o{ MESSAGES : sends
+    USERS ||--o{ MESSAGES : receives
+    USERS ||--o{ INTERACTION_HISTORY : generates
+
+    USERS {
+        int id PK
+        string email
+        string password
+    }
+
+    PROFILES {
+        int id PK
+        int user_id FK
+    }
+
+    CONNECTIONS {
+        int id PK
+        int user_id FK
+        int connected_user_id FK
+        string status
+    }
+
+    MESSAGES {
+        int id PK
+        int sender_id FK
+        int receiver_id FK
+        string content
+    }
+
+    INTERACTION_HISTORY {
+        int id PK
+        int user_id FK
+        string interaction_type
+    }
+
+Note: This is a conceptual diagram, not a complete representation of every implemented database column or constraint.
+
+---
+
+🧩 Code Organization and Design Principles
+
+The application uses modular code organization and separation of responsibilities.
+
+Module| Responsibility
+"main.py"| FastAPI application and API endpoints
+"matching_engine.py"| Matching score calculation and personalization
+"ai_assistant.py"| Gemini-powered assistant
+"database.py"| Database configuration and session management
+"models/"| SQLAlchemy database models
+"api.js"| Centralized frontend API configuration
+React pages and components| Frontend interface and navigation
+
+SOLID Principles
+
+The current implementation incorporates selected SOLID-inspired practices, but complete SOLID compliance has not been established.
+
+- SRP: Responsibilities are separated across backend modules.
+- OCP: Matching logic is separated, providing a foundation for extending recommendation strategies.
+- LSP: Not formally demonstrated in the current implementation.
+- ISP: Dedicated interface abstractions have not been established.
+- DIP: FastAPI dependency injection is used for database session management.
+
+Further refactoring and testing are planned to improve maintainability and adherence to SOLID principles.
 
 ---
 
@@ -57,17 +199,18 @@ The goal: Go beyond surface-level similarities and help students discover people
 Layer| Technology
 Frontend| React.js, Vite
 Backend| Python, FastAPI
-Database| PostgreSQL (Neon)
+Database| PostgreSQL, Neon
 ORM| SQLAlchemy
-AI / Semantic Matching| Sentence Transformers
+AI Matching| Sentence Transformers
 ML Framework| PyTorch
 AI Assistant| Google Gemini API
-Frontend Deployment| Vercel
-Backend Connectivity| Cloudflare Tunnel
+Version Control| Git, GitHub
+Frontend Hosting| Vercel
+Backend Connectivity| Cloudflare Quick Tunnel
 
 ---
 
-🏗️ Project Architecture
+📂 Project Structure
 
 CampusConnect/
 │
@@ -82,8 +225,7 @@ CampusConnect/
 │   │   ├── connection.py
 │   │   ├── message.py
 │   │   └── interaction_history.py
-│   ├── requirements.txt
-│   └── .env
+│   └── requirements.txt
 │
 ├── frontend/
 │   ├── src/
@@ -91,44 +233,33 @@ CampusConnect/
 │   │   ├── pages/
 │   │   ├── App.jsx
 │   │   └── api.js
-│   ├── package.json
-│   └── .env
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
 
 ---
 
-🚀 Getting Started
-
-Follow these instructions to run CampusConnect locally.
+🚀 Running Locally
 
 Prerequisites
-
-Make sure you have installed:
 
 - Python 3.12+
 - Node.js and npm
 - Git
-- A PostgreSQL database (Neon or a local PostgreSQL instance)
+- PostgreSQL database (Neon or local PostgreSQL)
 
 1. Clone the Repository
 
 git clone https://github.com/Subhankar-ux/CampusConnect.git
-
 cd CampusConnect
 
 2. Backend Setup
 
-Navigate to the backend directory:
-
 cd backend
-
-Create a Python virtual environment:
-
 python -m venv venv
 
-Activate it on Windows:
+Activate the virtual environment on Windows:
 
 .\venv\Scripts\activate
 
@@ -140,27 +271,23 @@ Install dependencies:
 
 pip install -r requirements.txt
 
-3. Configure Environment Variables
+3. Configure Backend Environment Variables
 
 Create a ".env" file inside the "backend" directory.
-
-Add the following configuration:
 
 DATABASE_URL=your_postgresql_connection_string
 GEMINI_API_KEY=your_gemini_api_key
 CORS_ORIGINS=http://localhost:5173
 
-Replace the placeholder values with your own credentials.
+Use your own database credentials and Gemini API key.
 
-Important: Never commit your ".env" file, API keys, or database credentials to GitHub.
+4. Start the Backend
 
-4. Run the Backend
-
-From the backend directory, execute:
+From the backend directory:
 
 uvicorn main:app --reload
 
-Backend server:
+Backend API:
 
 "http://localhost:8000"
 
@@ -170,19 +297,16 @@ Interactive API documentation:
 
 5. Frontend Setup
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 cd frontend
-
-Install dependencies:
-
 npm install
 
 Create a ".env" file inside the frontend directory:
 
 VITE_API_URL=http://localhost:8000
 
-Start the development server:
+Start the frontend:
 
 npm run dev
 
@@ -192,79 +316,107 @@ Frontend:
 
 ---
 
-🌐 Deployment Architecture
+🌐 Current Deployment
 
-The first publicly accessible version of CampusConnect uses the following setup:
+The first publicly accessible version uses a hybrid deployment architecture.
 
-Component| Deployment
+Component| Current Setup
 Frontend| Vercel
 Backend| FastAPI running on a local machine
 Database| Neon PostgreSQL
 Backend Connectivity| Cloudflare Quick Tunnel
 
-Frontend Deployment
+Deployment Flow
 
-The React/Vite frontend is deployed through Vercel.
-
-Configuration:
-
-- Root Directory: "frontend"
-- Framework: Vite
-- Build Command: "npm run build"
-- Output Directory: "dist"
-- Environment Variable: "VITE_API_URL"
-
-Backend Connectivity
-
-The FastAPI backend runs locally and is exposed through a Cloudflare Quick Tunnel.
-
-Example:
-
-cloudflared tunnel --url http://localhost:8000
-
-The generated tunnel URL is configured as the frontend's "VITE_API_URL".
+1. React frontend is deployed through Vercel.
+2. FastAPI backend runs on the development machine.
+3. Cloudflare Quick Tunnel exposes the backend through a public HTTPS URL.
+4. The frontend communicates with the backend through "VITE_API_URL".
+5. Neon PostgreSQL provides remote database storage.
 
 Current Deployment Limitations
 
-The current architecture is intended for demonstration and testing.
-
-- The backend depends on the host computer being switched on and connected to the internet.
-- Cloudflare Quick Tunnel URLs are temporary and may change after restarting the tunnel.
-- The backend is not yet hosted on permanent production infrastructure.
-
-A permanent backend deployment and further infrastructure improvements are planned.
+- Backend availability depends on the host computer being switched on and connected to the internet.
+- Cloudflare Quick Tunnel URLs are temporary and can change after restarting the tunnel.
+- The current setup is intended for demonstration and testing rather than production-scale operation.
+- Further security and infrastructure improvements are required before handling real student data.
 
 ---
 
-🔐 Environment Variables Reference
+🔐 Current Security Considerations
 
-Variable| Location| Purpose
-"DATABASE_URL"| Backend| PostgreSQL database connection
-"GEMINI_API_KEY"| Backend| Google Gemini API authentication
-"CORS_ORIGINS"| Backend| Allowed frontend origins
-"VITE_API_URL"| Frontend| Backend API base URL
+Security improvements are an important part of the next development phase.
 
-Never expose private credentials in frontend code or public repositories.
+Areas requiring further work include:
+
+- Strong authentication and server-side authorization.
+- Resource ownership and access-control checks.
+- Secure profile photo upload and persistent file storage.
+- Improved input validation and error handling.
+- Database integrity constraints and migration management.
+- Automated security and integration testing.
 
 ---
 
-🔮 Future Improvements
+🔮 Future Roadmap — CampusConnect V2
 
-- Improved AI matchmaking and compatibility scoring.
-- More advanced personalization.
-- Stronger authentication and authorization.
-- Secure and persistent image storage.
-- Permanent backend hosting.
-- Performance and scalability improvements.
-- Enhanced user experience and messaging features.
+The following are planned improvements and technologies we are interested in exploring. They are not currently implemented.
+
+1. Backend and Architecture
+
+- Improve modularity and maintainability.
+- Introduce stronger service and repository separation where appropriate.
+- Explore scalable backend architecture.
+- Improve API validation, exception handling, and testing.
+
+2. Database Engineering
+
+- Review indexing and query optimization.
+- Strengthen foreign-key and uniqueness constraints.
+- Introduce database migration management with Alembic.
+- Improve backup and recovery strategies.
+
+3. Containerization and DevOps
+
+- Dockerize the FastAPI backend and React frontend.
+- Introduce Docker Compose for local multi-service development.
+- Set up GitHub Actions for CI/CD automation.
+- Automate builds, tests, and deployment workflows.
+
+4. Cloud Infrastructure and Scalability
+
+- Move the backend to permanent cloud hosting.
+- Explore Kubernetes for container orchestration when application scale justifies it.
+- Introduce load balancing and horizontal scaling.
+- Add monitoring, logging, and health checks.
+
+5. AI and Matchmaking Improvements
+
+- Improve semantic compatibility scoring.
+- Explore more advanced recommendation algorithms.
+- Improve personalization based on user interactions.
+- Evaluate matching quality using appropriate metrics.
+
+6. User Experience and Security
+
+- Implement stronger authentication and authorization.
+- Improve privacy and profile visibility controls.
+- Introduce secure and persistent image storage.
+- Improve messaging experience and overall responsiveness.
 
 ---
 
 📌 Project Status
 
-CampusConnect has reached its first publicly accessible deployment.
+Version 1 — First Public Deployment
 
-The project is actively evolving, with ongoing development and testing focused on improving matchmaking, user experience, security, and scalability.
+CampusConnect has reached its first publicly accessible deployment, with its core student discovery, connection, messaging, AI matching, and assistant functionality implemented.
+
+Development is ongoing.
+
+Version 2 — Planned
+
+The next phase will focus on security, maintainability, database engineering, automated testing, containerization, and scalable deployment infrastructure.
 
 ---
 
@@ -276,6 +428,6 @@ GitHub: https://github.com/Subhankar-ux
 
 ---
 
-💗 CampusConnect
+💜 CampusConnect
 
 Because sometimes, your next favourite person is just one connection away.
